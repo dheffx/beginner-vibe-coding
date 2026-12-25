@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical, friendly starting guide to building small apps with Codex.">
+  <title>Start making things with Codex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><a href="#top">Codex for beginners</a><span>A practical guide to making small apps</span></header>
+  <nav aria-label="Guide sections"><a href="#first-project">Getting started</a><a href="#prompting">Prompting</a><a href="#git">Git & sharing</a><a href="#rhythm">Working rhythm</a><a href="#skill">Project setup skill</a></nav>
+  <main>
+    <div class="page-intro" id="top"><h1>Building a small app with Codex</h1><p>You don’t need a software engineering background. Start with a problem you care about, describe it in everyday language, and work through it one step at a time.</p></div>
+    <section id="first-project">
+      <p class="eyebrow">01 · Get moving</p><h2>Your first project, in eight steps</h2>
+      <ol class="steps">
+        <li><div><h3>Install Codex and sign in</h3><p>Choose the Codex experience you want to use (the app or command line), install it using the official <a href="https://developers.openai.com/codex/" target="_blank" rel="noreferrer">Codex instructions</a>, and sign in with the account and plan you use with ChatGPT. Available features can depend on your plan.</p><details><summary>CLI route: what happens?</summary><p>The command line is a text window where you type commands. After installing Codex CLI, open Terminal (Mac), PowerShell (Windows), or a terminal app on Linux, then run <code>codex</code> and follow the sign-in prompt. If that sounds uncomfortable, start with the Codex app instead.</p></details></div></li>
+        <li><div><h3>Install Git and make a GitHub account</h3><p>Git keeps project history on your computer. GitHub is a website where you can keep a remote copy of a project and share it. Follow the <a href="https://git-scm.com/downloads" target="_blank" rel="noreferrer">official Git install instructions</a> for your computer, then <a href="https://github.com/signup" target="_blank" rel="noreferrer">create a GitHub account</a>. You can ask Codex to help connect a project to GitHub later.</p><details><summary>Do I need to use the command line?</summary><p>Not for every task. GitHub Desktop provides buttons for common Git actions; see <a href="https://desktop.github.com/" target="_blank" rel="noreferrer">GitHub Desktop</a>. Codex can also explain commands before you run them.</p></details></div></li>
+        <li><div><h3>Pick a small, real problem</h3><p>For example, make a math game where students answer multiplication questions to earn points. A first project should be easy to explain and useful even if it only does one thing.</p></div></li>
+        <li><div><h3>Give Codex a place to work</h3><p>Create a new folder for the project and open that folder in Codex. You can start with an empty folder. Tell Codex what you want to make and ask it to recommend a simple approach before it changes files.</p><details><summary>What language or tools should I choose?</summary><p>You usually don’t need to know. Say what the app should do and where you want to use it. Ask Codex to recommend the simplest approach and explain any tradeoffs in plain language. For a small app that runs in a browser, a simple web page is often a good starting point. Don’t add accounts, databases, or payments unless the project needs them.</p></details></div></li>
+        <li><div><h3>Build a thin first version</h3><p>Ask for the smallest useful version. For the math game, that could be one type of question, a way to submit an answer, and a score. Don’t wait for every idea to be included.</p></div></li>
+        <li><div><h3>Try it and report what happened</h3><p>Run the app and use it like a student would. Say what you clicked, what you expected, and what happened. For example: “I entered 12 for 3 × 4, but the score didn’t change.” Ask Codex to fix that issue, then try again.</p></div></li>
+        <li><div><h3>Iterate: improve one thing at a time</h3><p>Keep repeating the cycle: try the app, notice one problem or improvement, describe it to Codex, review the change, and try again. You might ask to make the questions easier, add a countdown, or improve the feedback for wrong answers. Small, specific changes are easier to understand and check.</p></div></li>
+        <li><div><h3>Save useful progress with Git</h3><p>Git is a history of your project. A commit is a named save point you can return to. Ask Codex to explain the files it changed, show you the changes, and help you make a commit when a useful version works.</p></div></li>
+        <li><div><h3>Share it with the people who will use it</h3><p>The best way to share depends on what your app needs. Common options include:</p><ul><li><strong>Show it on your computer:</strong> open or run it locally; no public link needed.</li><li><strong>Share a browser game:</strong> publish a static site with GitHub Pages.</li><li><strong>Share an app that needs accounts or shared data:</strong> choose a host that supports a server and data storage.</li><li><strong>Give it to a class or group:</strong> consider device access, student privacy, and whether everyone can use the same link.</li></ul><p>Ask Codex which option fits before publishing. The <a href="skills/create-new-project/SKILL.md">project starter skill in this repo</a> can help think through audience, privacy, and sharing early in a new project.</p></div></li>
+      </ol>
+    </section>
+    <section id="prompting" class="tinted">
+      <p class="eyebrow">02 · Talk it through</p><h2>Prompts that get useful answers</h2>
+      <p>Start with the outcome, not a technical recipe. Then add the details that change what a good answer looks like.</p>
+      <div class="card-grid"><article class="card"><h3>Say who it’s for</h3><p>“This is just for me on my phone” is useful context. So is “my family will use it on a shared laptop.”</p></article><article class="card"><h3>Describe the job</h3><p>What should someone be able to do? What information goes in, and what should come out?</p></article><article class="card"><h3>Name the boundaries</h3><p>Offline or online? Private data? Phone or desktop? A deadline? Mention the things that matter.</p></article></div>
+      <div class="prompt"><p class="eyebrow">A good first prompt</p><p>“I’m a teacher and want a fun multiplication game for my students to play in a browser on classroom computers. Show one question at a time, give friendly feedback, and keep score for the round. I’m new to coding, and it doesn’t need student accounts or to save names. First, ask me the questions that would change how you build it, then suggest the smallest useful first version.”</p></div>
+      <details><summary>When should I be specific?</summary><p>Be specific about the user, the task, examples of inputs and results, and constraints that would make a solution unusable. For a classroom game, that might mean grade level, which math skills to practice, and whether students use touchscreens or keyboards. Leave implementation choices open when you don’t have a preference. Ask Codex to explain options in everyday terms. If the first result is off, point to one concrete example: “If a student gets an answer wrong, show the correct answer and let them try another question.”</p></details>
+      <details><summary>Ask before asking for a big build</summary><p>For an idea with several moving parts, ask Codex to restate the goal, identify unknowns, and propose a short plan. Correct the plan before it edits files. For a tiny change, just ask directly.</p></details>
+    </section>
+    <section id="git">
+      <p class="eyebrow">03 · Keep and share</p><h2>Git, GitHub, and sharing your app</h2>
+      <p>Git keeps project history on your computer. GitHub can store a copy online, help you collaborate, and make some kinds of apps easy to share.</p>
+      <div class="card-grid"><article class="card"><h3>Repository</h3><p>A repo is your project folder plus its Git history. Ask Codex to initialize Git and explain what it did.</p></article><article class="card"><h3>Commit</h3><p>A checkpoint with a short message, like “Add score to math game.” Make one when a useful piece works. You can ask Codex to show changes before committing.</p></article><article class="card"><h3>Push</h3><p>Send commits to a GitHub repo so you have an online copy. Don’t put passwords, API keys, or private data in your repo.</p></article></div>
+      <details><summary>How do I let friends try it?</summary><p>A static website (files that run in a browser without a server) can be hosted with GitHub Pages. This guide uses the branch deployment option: in GitHub, open Settings → Pages, choose “Deploy from a branch,” select the branch and folder, and save. A project that needs a server, accounts, or a database needs a different hosting plan; ask Codex to explain the options before choosing. Never publish private information.</p></details>
+      <details><summary>What should I ask Codex before a Git change?</summary><p>Try: “Show me what changed and explain it. Is anything unexpected? Then tell me the commands to save this checkpoint.” You can also ask it to undo its own last change if the result isn’t right.</p></details>
+    </section>
+    <section id="rhythm" class="tinted">
+      <p class="eyebrow">04 · Keep a good pace</p><h2>A calmer way to work</h2>
+      <ul class="plain-list"><li><strong>Work in slices.</strong> Ask for one screen or one behavior, try it, then continue.</li><li><strong>Ask what changed.</strong> Have Codex summarize files and explain unfamiliar terms.</li><li><strong>Compact when the conversation gets long.</strong> Compaction summarizes earlier chat so Codex has room to continue. Before a new phase, ask it to summarize the goal, decisions, current state, and next steps, then ask to compact. Check that important constraints survived.</li><li><strong>Use a stronger model when the task deserves it.</strong> Start with the default for routine edits. Switch to a more capable model when you’re stuck, planning a complicated change, or debugging a problem that has resisted a couple of clear attempts. It may take longer or use more of your plan’s allowance. Model names and availability change, so choose from the current options in Codex.</li><li><strong>Don’t guess at errors.</strong> Copy the full error and explain what you expected. Ask Codex what it thinks is happening before changing several things at once.</li></ul>
+    </section>
+    <section id="skill">
+      <p class="eyebrow">05 · A reusable helper</p><h2>Start projects with a little more clarity</h2>
+      <p>The project starter skill helps Codex gather the details beginners often don’t know to mention, create a small project plan, initialize Git, and write project instructions for future sessions.</p>
+      <a class="button secondary" href="skills/create-new-project/SKILL.md">Read the project starter skill</a>
+      <p class="small">The skill is a prompt recipe for Codex, not an installer. Its instructions include a conversation flow and a checklist for the resulting project.</p>
+    </section>
+    <section id="terms">
+      <p class="eyebrow">Quick reference</p><h2>Useful software terms</h2>
+      <dl class="glossary">
+        <dt>Bug</dt><dd>Something behaves incorrectly. Tell Codex what you did, what you expected, and what happened instead.</dd>
+        <dt>Feature</dt><dd>A thing the app can do. Describe the user action and the result you want.</dd>
+        <dt>UI (user interface)</dt><dd>The screens and controls a person sees. Mention the device and what should be easy to find or do.</dd>
+        <dt>Frontend</dt><dd>The part of an app people interact with, usually in a browser. Ask for a frontend change when adjusting screens, text, or controls.</dd>
+        <dt>Backend</dt><dd>The behind-the-scenes part that may handle accounts, shared data, or other server work. Ask whether you need one before adding these capabilities.</dd>
+        <dt>Database</dt><dd>A structured place to store information. Say what needs saving, who should access it, and whether it must sync between devices.</dd>
+        <dt>Validation</dt><dd>Checks that entered information makes sense. Ask for validation when blank, malformed, or out-of-range entries should be caught.</dd>
+        <dt>Responsive</dt><dd>A layout that adapts to different screen sizes. Ask for a responsive design when people will use both phones and computers.</dd>
+        <dt>Accessibility</dt><dd>Making an app usable by people with different needs and tools. Ask Codex to check keyboard use, readable contrast, labels, and screen reader support.</dd>
+        <dt>Deploy / deployment</dt><dd>Publishing an app so people can access it. Say who should be able to use it and whether it needs a server or just static files.</dd>
+        <dt>Regression</dt><dd>A previously working behavior breaks after a change. Tell Codex what used to work and ask it to preserve that behavior while fixing the new issue.</dd>
+      </dl>
+    </section>
+  </main>
+  <footer><p>Check official Codex documentation for current installation and plan details.</p></footer>
+</body>
+</html>
